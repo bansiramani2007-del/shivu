@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valentine's Day</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Dancing+Script:wght@400;700&amp;display=swap" rel="stylesheet">
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    .font-playfair { font-family: 'Playfair Display', serif; }
+    .font-dancing { font-family: 'Dancing Script', cursive; }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(5deg); }
+    }
+    
+    @keyframes pulse-heart {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+    
+    @keyframes fall {
+      0% { transform: translateY(-100%) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(1000%) rotate(720deg); opacity: 0; }
+    }
+    
+    @keyframes sparkle {
+      0%, 100% { opacity: 0; transform: scale(0); }
+      50% { opacity: 1; transform: scale(1); }
+    }
+    
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    
+    @keyframes glow-pulse {
+      0%, 100% { box-shadow: 0 0 20px rgba(255,143,163,0.4); }
+      50% { box-shadow: 0 0 40px rgba(255,143,163,0.8); }
+    }
+    
+    .floating-heart {
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    .pulse-heart {
+      animation: pulse-heart 1.5s ease-in-out infinite;
+    }
+    
+    .falling-petal {
+      position: absolute;
+      animation: fall linear forwards;
+      pointer-events: none;
+    }
+    
+    .sparkle {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: #fff5f7;
+      border-radius: 50%;
+      animation: sparkle 2s ease-in-out infinite;
+    }
+    
+    .gradient-bg {
+      background: linear-gradient(135deg, #1a0a0e 0%, #2d1018 25%, #3d1520 50%, #2d1018 75%, #1a0a0e 100%);
+    }
+    
+    .card-bg {
+      background: linear-gradient(145deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 100%);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,200,210,0.15);
+    }
+    
+    .text-gradient {
+      background: linear-gradient(135deg, #ffc8d2 0%, #ff8fa3 50%, #ffc8d2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .glow {
+      text-shadow: 0 0 40px rgba(255,143,163,0.5), 0 0 80px rgba(255,143,163,0.3);
+    }
+    
+    .tab-btn {
+      transition: all 0.3s ease;
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      background: rgba(255,200,210,0.1);
+      color: rgba(255,200,210,0.7);
+      border: 1px solid rgba(255,200,210,0.2);
+    }
+    
+    .tab-btn.active {
+      background: linear-gradient(135deg, #ff8fa3 0%, #ffc8d2 100%);
+      color: #1a0a0e;
+      box-shadow: 0 0 20px rgba(255,143,163,0.5);
+    }
+    
+    .page-transition {
+      animation: slideIn 0.5s ease;
+    }
+    
+    .quiz-option {
+      padding: 1rem;
+      border-radius: 0.75rem;
+      background: rgba(255,200,210,0.05);
+      border: 2px solid rgba(255,200,210,0.3);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      color: #fff5f7;
+    }
+    
+    .quiz-option:hover {
+      background: rgba(255,200,210,0.15);
+      border-color: rgba(255,200,210,0.6);
+    }
+    
+    .quiz-option.selected {
+      background: linear-gradient(135deg, #ff8fa3 0%, #ffc8d2 100%);
+      border-color: #ff8fa3;
+      color: #1a0a0e;
+    }
+    
+    .gallery-img {
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 1rem;
+      background: linear-gradient(135deg, rgba(255,143,163,0.3), rgba(255,200,210,0.2));
+      border: 2px solid rgba(255,200,210,0.3);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      transition: transform 0.3s ease;
+      
+    }
+    
+    .gallery-img:hover {
+      transform: scale(1.05);
+    }
+    
+    .btn-primary {
+      padding: 0.75rem 2rem;
+      border-radius: 0.75rem;
+      background: linear-gradient(135deg, #ff8fa3 0%, #ffc8d2 100%);
+      color: #1a0a0e;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: none;
+      font-size: 1rem;
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(255,143,163,0.4);
+    }
+    
+    .btn-secondary {
+      padding: 0.75rem 2rem;
+      border-radius: 0.75rem;
+      background: rgba(255,200,210,0.1);
+      color: #ffc8d2;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255,200,210,0.5);
+      font-size: 1rem;
+    }
+    
+    .btn-secondary:hover {
+      background: rgba(255,200,210,0.2);
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full gradient-bg overflow-auto">
+  <div id="petals-container" class="fixed inset-0 pointer-events-none overflow-hidden"></div>
+  <div class="relative min-h-full w-full flex items-center justify-center p-4 md:p-6"><!-- Page 1: Welcome -->
+   <div id="page-1" class="page-transition w-full max-w-2xl">
+    <div class="card-bg rounded-3xl p-8 md:p-12 text-center shadow-2xl">
+     <div class="flex justify-center gap-4 mb-6">
+      <svg class="w-8 h-8 floating-heart" style="animation-delay: 0s; color: #ff8fa3;" viewbox="0 0 24 24" fill="currentColor">
+       <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+      </svg>
+      <svg class="w-12 h-12 floating-heart" style="animation-delay: 0.3s; color: #ffc8d2;" viewbox="0 0 24 24" fill="currentColor">
+       <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+      </svg>
+      <svg class="w-8 h-8 floating-heart" style="animation-delay: 0.6s; color: #ff8fa3;" viewbox="0 0 24 24" fill="currentColor">
+       <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+      </svg>
+     </div>
+     <h1 class="font-dancing text-5xl md:text-7xl text-gradient glow mb-6">Happy Valentine's Day</h1>
+     <div class="flex justify-center my-8">
+      <svg class="w-24 h-24 md:w-32 md:h-32 pulse-heart" style="color: #ff8fa3; filter: drop-shadow(0 0 20px rgba(255,143,163,0.6));" viewbox="0 0 24 24" fill="currentColor">
+       <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+      </svg>
+     </div>
+     <p id="love-message" class="font-playfair text-xl md:text-2xl leading-relaxed mb-8" style="color: #ffc8d2;">You make every day feel like Valentine's Day. Thank you for filling my life with love, laughter, and endless joy.</p>
+     <div class="flex items-center justify-center gap-4 mb-8">
+      <div class="h-px w-16 bg-gradient-to-r from-transparent to-pink-400/50"></div>
+      <svg class="w-6 h-6" style="color: #ff8fa3;" viewbox="0 0 24 24" fill="currentColor">
+       <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+      </svg>
+      <div class="h-px w-16 bg-gradient-to-l from-transparent to-pink-400/50"></div>
+     </div>
+     <p id="signature" class="font-dancing text-3xl md:text-4xl mb-8" style="color: #ff8fa3;">With all my love ❤️</p>
+     <div class="flex justify-center gap-2 mb-8"><span class="text-2xl floating-heart" style="animation-delay: 0.2s;">💕</span> <span class="text-2xl floating-heart" style="animation-delay: 0.4s;">💗</span> <span class="text-2xl floating-heart" style="animation-delay: 0.6s;">💖</span> <span class="text-2xl floating-heart" style="animation-delay: 0.8s;">💗</span> <span class="text-2xl floating-heart" style="animation-delay: 1s;">💕</span>
+     </div><button class="btn-primary" onclick="goToPage(2)">Open My Gift 💝</button>
+    </div>
+   </div><!-- Page 2: Letter & Tabs -->
+   <div id="page-2" class="page-transition w-full max-w-3xl hidden">
+    <div class="card-bg rounded-3xl p-8 md:p-12 shadow-2xl">
+     <h2 class="font-dancing text-4xl md:text-5xl text-gradient glow mb-6 text-center">Letters of Love</h2><!-- Tabs -->
+     <div class="flex flex-wrap justify-center gap-3 mb-8"><!--<button class="tab-btn active" data-tab="tab-1" onclick="switchTab(1)">💌 Short Letter</button> <button class="tab-btn" data-tab="tab-2" onclick="switchTab(2)">📖 Long Letter</button> <button class="tab-btn" data-tab="tab-3" onclick="switchTab(3)">🎯 Quiz</button> <button class="tab-btn" data-tab="tab-4" onclick="switchTab(4)">🖼️ Gallery</button>-->
+     </div><!-- Tab 1: Short Letter -->
+     <div id="tab-1" class="tab-content page-transition">
+      <div class="text-center mb-8">
+       <div class="w-full h-48 md:h-64 rounded-2xl mb-6 overflow-hidden bg-gradient-to-br from-pink-400/30 to-rose-500/30 flex items-center justify-center text-8xl">
+        <div class="gallery-img">
+        <img src="s10.jpeg" >
+       </div>
+       </div>
+      </div>
+      <p id="short-letter" class="font-playfair text-lg leading-relaxed text-center mb-8" style="color: #ffc8d2;">My dearest, even the shortest words cannot capture how much you mean to me. Every moment with you is a treasure. Forever yours. 💕</p>
+      <div class="flex justify-end"><!--<button class="btn-primary" onclick="goToPage(2)">← Back</button>--> <button class="btn-primary ml-4" onclick="switchTab(2)">next plzz →</button>
+      </div>
+     </div><!-- Tab 2: Long Letter -->
+     <div id="tab-2" class="tab-content page-transition hidden">
+      <p id="long-letter" class="font-playfair text-lg leading-relaxed mb-6" style="color: #ffc8d2;">My dearest,<br><br>
+        As I sit down to write this, my heart overflows with everything I feel for you. From the moment you entered my life, everything changed.<br>
+wish I could surprise you with a hug today. Instead, I’m sending you all my love wrapped in this message. Happy Valentine’s Day, my favorite person.<br> 
+We all say “forever” so easily... But real promises are made in the quiet moments..
+On the tough days.. On the days we don’t feel perfect but choose each other anyway.<br>
+So here’s mine:<br>
+“I promise to stay... not just when it’s easy, but when life gets hard, confusing & unfair.
+To listen when you talk, to notice the little things you don’t say and to grow with you slowly, gently, consistently.
+“Because loving you isn’t a one day promise.<br>
+It’s an everyday choice.. And I choose you.<br>
+Always and forever.. my love”<br>
+Thank you for being my rock, my joy, my home. I miss you more with every passing moment, and I count the days until we're together again.
+
+        💕</p>
+      <div class="flex justify-between"><!--<button class="btn-secondary" onclick="switchTab(1)">← Previous Tab</button>--> <button class="btn-primary" onclick="switchTab(3)">once again plzz →</button>
+      </div>
+     </div><!-- Tab 3: Quiz -->
+     <div id="tab-3" class="tab-content page-transition hidden">
+      <h3 class="font-playfair text-2xl mb-6 text-center" style="color: #ffc8d2;">How Well Do You Know Me? 💝</h3>
+      <div class="space-y-6">
+       <div>
+        <p class="font-playfair text-lg mb-3" style="color: #ffc8d2;">What's my favorite thing about you?</p>
+        <div class="space-y-2">
+         <div class="quiz-option" onclick="selectOption(this)">
+          😊 Your smile
+         </div>
+         <div class="quiz-option" onclick="selectOption(this)">
+          💪 Your strength
+         </div>
+         <div class="quiz-option" onclick="selectOption(this)">
+          ❤️ Your heart
+         </div>
+         <div class="quiz-option" onclick="selectOption(this)">
+          ✨ Everything
+         </div>
+        </div>
+       </div>
+       <div>
+        <p class="font-playfair text-lg mb-3" style="color: #ffc8d2;">App mujme kya change dekhna chahte hoo?</p>
+        <div class="space-y-2">
+         <div class="quiz-option" onclick="selectOption(this)">
+          🔥 kam gussa
+         </div>
+         <div class="quiz-option" onclick="selectOption(this)">
+          🌙 kam mood swings
+         </div>
+         <div class="quiz-option" onclick="selectOption(this)">
+          ⏰ Do not overthing
+         </div>
+         <div class="quiz-option" onclick="selectOption(this)">
+          🩷 I am perfect for uhh
+         </div>
+        </div>
+       </div>
+       <div>
+        <p class="font-playfair text-lg mb-3" style="color: #ffc8d2;">What word I say most?</p>
+        <div class="space-y-2">
+         <div class="quiz-option" onclick="selectOption(this)">
+          🎉 Ok
+         </div>
+         <div class="quiz-option" onclick="selectOption(this)">
+          🔥 Fuck
+         </div>
+         <div class="quiz-option" onclick="selectOption(this)">
+          😍 Achhaaa
+         </div>
+         <div class="quiz-option" onclick="selectOption(this)">
+          🌟 Hoshiyar
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="flex justify-between mt-8"><!--<button class="btn-secondary" onclick="switchTab(2)">← Previous Tab</button>--> <button class="btn-primary" onclick="switchTab(4)">last one →</button>
+      </div>
+     </div><!-- Tab 4: Gallery -->
+     <div id="tab-4" class="tab-content page-transition hidden">
+      <h3 class="font-playfair text-2xl mb-6 text-center" style="color: #ffc8d2;">Our Memories 💕</h3>
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8">
+       <div class="gallery-img">
+        <img src="s6.jpeg" alt="">
+       </div>
+       <div class="gallery-img">
+        <img src="s8.jpeg" alt="">
+       </div>
+       <div class="gallery-img">
+        <img src="s4.jpeg" alt="">
+       </div>
+       <div class="gallery-img">
+        <img src="s2.jpeg" alt="">
+       </div>
+       <div class="gallery-img">
+        <img src="s18.jpeg" alt="">
+       </div>
+       <div class="gallery-img">
+        <img src="s1.jpeg" alt="">
+       </div>
+      </div>
+      <div class="flex justify-between"><!--<button class="btn-secondary" onclick="switchTab(3)">← Previous Tab</button>--> <button class="btn-primary" onclick="goToPage(3)">anddd →</button>
+      </div>
+     </div>
+    </div>
+   </div><!-- Page 3: Ich liebe dich  -->
+   <div id="page-3" class="page-transition w-full max-w-2xl hidden">
+    <div class="card-bg rounded-3xl p-8 md:p-12 text-center shadow-2xl">
+     <div class="mb-8 animate-bounce">
+      <svg class="w-32 h-32 md:w-48 md:h-48 mx-auto pulse-heart" style="color: #ff8fa3; filter: drop-shadow(0 0 30px rgba(255,143,163,0.8));" viewbox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+      </svg>
+     </div>
+     <h1 id="final-confession" class="font-dancing text-6xl md:text-8xl text-gradient glow mb-8">I Love You</h1>
+     <p class="font-playfair text-2xl md:text-3xl leading-relaxed mb-12" style="color: #ffc8d2;">With every beat of my heart, in every moment, through all time...</p>
+     <div id="miss-you" class="text-xl md:text-2xl font-playfair mb-12" style="color: #ff8fa3;">
+      I miss you so much. 💔
+     </div>
+     <div class="flex flex-col gap-4 justify-center"><button class="btn-primary" onclick="goToPage(1)">Start Over 🔄</button> <!-- <button class="btn-secondary" onclick="goToPage(2)">Go Back 💝</button>-->
+     </div>
+     <div class="flex justify-center gap-3 mt-8"><span class="text-3xl floating-heart" style="animation-delay: 0s;">💕</span> <span class="text-3xl floating-heart" style="animation-delay: 0.2s;">💗</span> <span class="text-3xl floating-heart" style="animation-delay: 0.4s;">💖</span> <span class="text-3xl floating-heart" style="animation-delay: 0.6s;">💗</span> <span class="text-3xl floating-heart" style="animation-delay: 0.8s;">💕</span>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+    const defaultConfig = {
+      main_title: "Happy Valentine's Day",
+      love_message: "You make every day feel like Valentine's Day. Thank you for filling my life with love, laughter, and endless joy.",
+      signature: "With all my love ❤️",
+      short_letter: "My dearest, even the shortest words cannot capture how much you mean to me. Every moment with you is a treasure. Forever yours. 💕",
+      long_letter: "My dearest,\n\nAs I sit down to write this, my heart overflows with everything I feel for you. From the moment you entered my life, everything changed. The colors became brighter, the days warmer, and my heart fuller than I ever thought possible.\n\nYou've shown me what true love means. It's not just the grand gestures or the perfect moments—it's in the quiet mornings, the silly jokes, the way you listen when I speak, and how you stand by me through everything. You make me want to be the best version of myself.\n\nThank you for being my rock, my joy, my home. I miss you more with every passing moment, and I count the days until we're together again.\n\nForever and always, yours.\n💕",
+      miss_you_text: "I miss you so much. 💗",
+      final_confession: "Ich liebe dich ",
+      primary_color: "#ff8fa3",
+      secondary_color: "#ffc8d2",
+      background_color: "#1a0a0e",
+      text_color: "#ffc8d2",
+      accent_color: "#3d1520",
+      font_family: "Dancing Script",
+      font_size: 16
+    };
+    
+    let config = { ...defaultConfig };
+    let currentTab = 1;
+    
+    function createPetal() {
+      const container = document.getElementById('petals-container');
+      const petal = document.createElement('div');
+      petal.className = 'falling-petal';
+      petal.innerHTML = ['🌸', '💗', '🩷', '💕', '✨'][Math.floor(Math.random() * 5)];
+      petal.style.left = Math.random() * 100 + '%';
+      petal.style.fontSize = (Math.random() * 16 + 12) + 'px';
+      petal.style.animationDuration = (Math.random() * 5 + 8) + 's';
+      petal.style.animationDelay = Math.random() * 2 + 's';
+      container.appendChild(petal);
+      setTimeout(() => petal.remove(), 15000);
+    }
+    
+    setInterval(createPetal, 800);
+    for (let i = 0; i < 10; i++) {
+      setTimeout(createPetal, i * 300);
+    }
+    
+    function goToPage(pageNum) {
+      document.getElementById('page-1').classList.add('hidden');
+      document.getElementById('page-2').classList.add('hidden');
+      document.getElementById('page-3').classList.add('hidden');
+      document.getElementById('page-' + pageNum).classList.remove('hidden');
+      window.scrollTo(0, 0);
+    }
+    
+    function switchTab(tabNum) {
+      currentTab = tabNum;
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.getElementById('tab-' + tabNum).classList.remove('hidden');
+      document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+      document.querySelector('[data-tab="tab-' + tabNum + '"]').classList.add('active');
+    }
+    
+    function selectOption(el) {
+      const parent = el.parentElement;
+      parent.querySelectorAll('.quiz-option').forEach(opt => opt.classList.remove('selected'));
+      el.classList.add('selected');
+    }
+    
+    async function onConfigChange(cfg) {
+      config = { ...defaultConfig, ...cfg };
+      
+      document.getElementById('love-message').textContent = config.love_message || defaultConfig.love_message;
+      document.getElementById('signature').textContent = config.signature || defaultConfig.signature;
+      document.getElementById('short-letter').textContent = config.short_letter || defaultConfig.short_letter;
+      document.getElementById('long-letter').innerHTML = (config.long_letter || defaultConfig.long_letter).replace(/\n/g, '<br>');
+      document.getElementById('miss-you').textContent = config.miss_you_text || defaultConfig.miss_you_text;
+      document.getElementById('final-confession').textContent = config.final_confession || defaultConfig.final_confession;
+      
+      const customFont = config.font_family || defaultConfig.font_family;
+      document.getElementById('signature').style.fontFamily = `${customFont}, Dancing Script, cursive`;
+      document.getElementById('short-letter').style.fontFamily = `${customFont}, Playfair Display, serif`;
+      document.getElementById('long-letter').style.fontFamily = `${customFont}, Playfair Display, serif`;
+      document.getElementById('final-confession').style.fontFamily = `${customFont}, Dancing Script, cursive`;
+      
+      const baseSize = config.font_size || defaultConfig.font_size;
+      document.getElementById('signature').style.fontSize = `${baseSize * 2}px`;
+      document.getElementById('short-letter').style.fontSize = `${baseSize * 1.2}px`;
+      document.getElementById('long-letter').style.fontSize = `${baseSize * 1.1}px`;
+      document.getElementById('final-confession').style.fontSize = `${baseSize * 4}px`;
+    }
+    
+    function mapToCapabilities(cfg) {
+      return {
+        recolorables: [
+          {
+            get: () => cfg.background_color || defaultConfig.background_color,
+            set: (value) => { cfg.background_color = value; window.elementSdk.setConfig({ background_color: value }); }
+          },
+          {
+            get: () => cfg.accent_color || defaultConfig.accent_color,
+            set: (value) => { cfg.accent_color = value; window.elementSdk.setConfig({ accent_color: value }); }
+          },
+          {
+            get: () => cfg.text_color || defaultConfig.text_color,
+            set: (value) => { cfg.text_color = value; window.elementSdk.setConfig({ text_color: value }); }
+          },
+          {
+            get: () => cfg.primary_color || defaultConfig.primary_color,
+            set: (value) => { cfg.primary_color = value; window.elementSdk.setConfig({ primary_color: value }); }
+          },
+          {
+            get: () => cfg.secondary_color || defaultConfig.secondary_color,
+            set: (value) => { cfg.secondary_color = value; window.elementSdk.setConfig({ secondary_color: value }); }
+          }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => cfg.font_family || defaultConfig.font_family,
+          set: (value) => { cfg.font_family = value; window.elementSdk.setConfig({ font_family: value }); }
+        },
+        fontSizeable: {
+          get: () => cfg.font_size || defaultConfig.font_size,
+          set: (value) => { cfg.font_size = value; window.elementSdk.setConfig({ font_size: value }); }
+        }
+      };
+    }
+    
+    function mapToEditPanelValues(cfg) {
+      return new Map([
+        ["main_title", cfg.main_title || defaultConfig.main_title],
+        ["love_message", cfg.love_message || defaultConfig.love_message],
+        ["signature", cfg.signature || defaultConfig.signature],
+        ["short_letter", cfg.short_letter || defaultConfig.short_letter],
+        ["long_letter", cfg.long_letter || defaultConfig.long_letter],
+        ["miss_you_text", cfg.miss_you_text || defaultConfig.miss_you_text],
+        ["final_confession", cfg.final_confession || defaultConfig.final_confession]
+      ]);
+    }
+    
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9cb4b1bed3ef493a',t:'MTc3MDY1NDAyOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
